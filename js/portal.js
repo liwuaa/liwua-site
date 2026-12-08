@@ -232,6 +232,51 @@ const bindReveal = () => {
   nodes.forEach((node) => io.observe(node));
 };
 
+const THEME_KEY = "liwua-theme";
+
+const applyTheme = (theme) => {
+  const next = theme === "light" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  const toggle = document.getElementById("theme-toggle");
+  const light = next === "light";
+  if (toggle) {
+    toggle.setAttribute("aria-pressed", light ? "true" : "false");
+    toggle.setAttribute("aria-label", light ? "切换为深色" : "切换为浅色");
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", light ? "#f3f0e8" : "#07090f");
+};
+
+const bindTheme = () => {
+  const toggle = document.getElementById("theme-toggle");
+  applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+  if (!toggle) return;
+
+  toggle.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch (error) {
+      /* private mode can block storage; the toggle still applies for this visit */
+    }
+    applyTheme(next);
+  });
+
+  const media = window.matchMedia("(prefers-color-scheme: light)");
+  const onScheme = () => {
+    let saved = null;
+    try {
+      saved = localStorage.getItem(THEME_KEY);
+    } catch (error) {
+      saved = null;
+    }
+    if (saved === "light" || saved === "dark") return;
+    applyTheme(media.matches ? "light" : "dark");
+  };
+  if (typeof media.addEventListener === "function") media.addEventListener("change", onScheme);
+};
+
 renderModules();
 fillCounts();
 bindReveal();
+bindTheme();
