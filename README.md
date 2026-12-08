@@ -3,7 +3,6 @@
 liwua 的个人站。根目录是展厅式门户，具体工具与实验放在 `Src/`（大写 S）里，作为一间间工作室。静态托管于 Cloudflare Pages。
 
 - 站点：https://liwua.qzz.io
-- 备用：https://liwua-site.pages.dev
 
 ## 结构
 
@@ -43,16 +42,6 @@ Src/请求测试工具.html       HTTP 请求测试
 ```
 
 `status: "soon"` 会变成一张低对比、不能点进去的占位卡。若 `id` 在 `ICONS` 里有同名线稿，卡片会用那枚图标；没有就用默认图标。
-
-## 本地预览
-
-用任意静态服务器打开根目录即可，例如：
-
-```bash
-npx serve .
-```
-
-然后打开 http://localhost:3000 。直接用浏览器打开 `index.html` 时，模块卡片仍会渲染；带域名的部署以 Cloudflare Pages 为准。
 
 ## 部署
 
