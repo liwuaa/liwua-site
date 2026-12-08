@@ -56,6 +56,8 @@ npx serve .
 
 ## 部署
 
-推送到 `main` 后，在 Cloudflare Pages 已连接 Git 的情况下会自动部署。不需要构建步骤。
+推送到 `main` 后，在 Cloudflare 已连接 Git 的情况下会自动部署。不需要构建步骤。
 
-若项目仍显示 **No Git connection**，需在 Pages 设置里连接 GitHub 仓库 `liwuaa/liwua-site`。
+仓库根目录的 `wrangler.jsonc` 把整个站点当作静态资源。`main` 走生产发布；其他分支的检查会跑 `npx wrangler preview`，所以配置里有一个空的 `previews` 块。文件里没有密钥，自定义域名仍在 Cloudflare 控制台里。
+
+若项目仍显示 **No Git connection**，需在 Pages / Workers 设置里连接 GitHub 仓库 `liwuaa/liwua-site`。

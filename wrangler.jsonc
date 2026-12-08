@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers Builds 在非 main 分支上跑 `npx wrangler preview`。
+  // 预览命令要求有 previews 块；静态站没有绑定，留空即可。
+  // 这里没有密钥。生产域名仍在 Cloudflare 控制台配置。
+  "name": "liwua-site",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash"
+  },
+  "previews": {}
+}
